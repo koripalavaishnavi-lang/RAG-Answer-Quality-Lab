@@ -1,0 +1,177 @@
+[
+    {
+        "title": "Python Tutorial",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/index.html",
+        "file": "data\\documents\\python\\python_tutorial.txt",
+        "characters": 6993
+    },
+    {
+        "title": "Python Introduction",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/introduction.html",
+        "file": "data\\documents\\python\\python_introduction.txt",
+        "characters": 18294
+    },
+    {
+        "title": "Python Control Flow",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/controlflow.html",
+        "file": "data\\documents\\python\\python_control_flow.txt",
+        "characters": 37353
+    },
+    {
+        "title": "Python Data Structures",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/datastructures.html",
+        "file": "data\\documents\\python\\python_data_structures.txt",
+        "characters": 26507
+    },
+    {
+        "title": "Python Modules",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/modules.html",
+        "file": "data\\documents\\python\\python_modules.txt",
+        "characters": 24433
+    },
+    {
+        "title": "Python Input Output",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/inputoutput.html",
+        "file": "data\\documents\\python\\python_input_output.txt",
+        "characters": 19760
+    },
+    {
+        "title": "Python Errors",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/errors.html",
+        "file": "data\\documents\\python\\python_errors.txt",
+        "characters": 22465
+    },
+    {
+        "title": "Python Classes",
+        "category": "python",
+        "source": "https://docs.python.org/3/tutorial/classes.html",
+        "file": "data\\documents\\python\\python_classes.txt",
+        "characters": 35752
+    },
+    {
+        "title": "FastAPI Introduction",
+        "category": "fastapi",
+        "source": "https://fastapi.tiangolo.com/",
+        "file": "data\\documents\\fastapi\\fastapi_introduction.txt",
+        "characters": 14491
+    },
+    {
+        "title": "FastAPI First Steps",
+        "category": "fastapi",
+        "source": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+        "file": "data\\documents\\fastapi\\fastapi_first_steps.txt",
+        "characters": 12110
+    },
+    {
+        "title": "FastAPI Path Parameters",
+        "category": "fastapi",
+        "source": "https://fastapi.tiangolo.com/tutorial/path-params/",
+        "file": "data\\documents\\fastapi\\fastapi_path_parameters.txt",
+        "characters": 10385
+    },
+    {
+        "title": "FastAPI Query Parameters",
+        "category": "fastapi",
+        "source": "https://fastapi.tiangolo.com/tutorial/query-params/",
+        "file": "data\\documents\\fastapi\\fastapi_query_parameters.txt",
+        "characters": 5768
+    },
+    {
+        "title": "FastAPI Request Body",
+        "category": "fastapi",
+        "source": "https://fastapi.tiangolo.com/tutorial/body/",
+        "file": "data\\documents\\fastapi\\fastapi_request_body.txt",
+        "characters": 7321
+    },
+    {
+        "title": "ML Supervised Learning",
+        "category": "machine_learning",
+        "source": "https://scikit-learn.org/stable/supervised_learning.html",
+        "file": "data\\documents\\machine_learning\\ml_supervised_learning.txt",
+        "characters": 3890
+    },
+    {
+        "title": "ML Unsupervised Learning",
+        "category": "machine_learning",
+        "source": "https://scikit-learn.org/stable/unsupervised_learning.html",
+        "file": "data\\documents\\machine_learning\\ml_unsupervised_learning.txt",
+        "characters": 1921
+    },
+    {
+        "title": "ML Model Selection",
+        "category": "machine_learning",
+        "source": "https://scikit-learn.org/stable/model_selection.html",
+        "file": "data\\documents\\machine_learning\\ml_model_selection.txt",
+        "characters": 1214
+    },
+    {
+        "title": "ML Preprocessing",
+        "category": "machine_learning",
+        "source": "https://scikit-learn.org/stable/modules/preprocessing.html",
+        "file": "data\\documents\\machine_learning\\ml_preprocessing.txt",
+        "characters": 48271
+    },
+    {
+        "title": "ML Metrics",
+        "category": "machine_learning",
+        "source": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+        "file": "data\\documents\\machine_learning\\ml_metrics.txt",
+        "characters": 116795
+    },
+    {
+        "title": "ML Pipelines",
+        "category": "machine_learning",
+        "source": "https://scikit-learn.org/stable/modules/compose.html",
+        "file": "data\\documents\\machine_learning\\ml_pipelines.txt",
+        "characters": 21307
+    },
+    {
+        "title": "Git Introduction",
+        "category": "software_engineering",
+        "source": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+        "file": "data\\documents\\software_engineering\\git_introduction.txt",
+        "characters": 7223
+    },
+    {
+        "title": "Git Basics",
+        "category": "software_engineering",
+        "source": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+        "file": "data\\documents\\software_engineering\\git_basics.txt",
+        "characters": 6789
+    },
+    {
+        "title": "Git Branching",
+        "category": "software_engineering",
+        "source": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+        "file": "data\\documents\\software_engineering\\git_branching.txt",
+        "characters": 11857
+    },
+    {
+        "title": "Git Workflow",
+        "category": "software_engineering",
+        "source": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+        "file": "data\\documents\\software_engineering\\git_workflow.txt",
+        "characters": 9416
+    },
+    {
+        "title": "Pytest Introduction",
+        "category": "software_engineering",
+        "source": "https://docs.pytest.org/en/stable/getting-started.html",
+        "file": "data\\documents\\software_engineering\\pytest_introduction.txt",
+        "characters": 10605
+    },
+    {
+        "title": "Pytest Assertions",
+        "category": "software_engineering",
+        "source": "https://docs.pytest.org/en/stable/how-to/assert.html",
+        "file": "data\\documents\\software_engineering\\pytest_assertions.txt",
+        "characters": 19200
+    }
+]

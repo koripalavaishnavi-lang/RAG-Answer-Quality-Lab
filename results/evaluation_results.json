@@ -1,0 +1,1562 @@
+[
+    {
+        "id": 1,
+        "question": "What are Python lists and how are they used?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Python lists are a compound data type used to group together other values, written as a list of comma-separated values (items) between square brackets [S2]. \n\nThey are used in the following ways:\n* **Item Storage:** They can contain items of different types, though usually, the items all have the same type [S2].\n* **Indexing and Slicing:** Like strings and other built-in sequence types, lists can be indexed and sliced (e.g., indexing returns an item, and slicing returns a new list) [S2].\n* **Operations:** They support operations such as concatenation [S2].\n* **Mutability:** Unlike strings, lists are mutable, meaning they can be modified [S2]. Various list methods allow you to add items (`list.append`, `list.extend`, `list.insert`), remove items (`list.remove`, `list.pop`), and clear or delete portions using the `del` statement [S3, S4].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Tutorial",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/index.html",
+                    "chunk_id": "python_tutorial_chunk_0",
+                    "similarity_score": 0.6011386513710022
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Introduction",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/introduction.html",
+                    "chunk_id": "python_introduction_chunk_11",
+                    "similarity_score": 0.5814464092254639
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_0",
+                    "similarity_score": 0.5812691450119019
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_11",
+                    "similarity_score": 0.5780605673789978
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_14",
+                    "similarity_score": 0.5496549010276794
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 2,
+        "question": "How does Python handle errors and exceptions?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Based on the provided documents, Python handles errors and exceptions in the following ways:\n\n* **Raising Exceptions:** Programmers can force a specified exception to occur using the `raise` statement, passing either an exception instance or an exception class [S3]. Multiple unrelated exceptions can also be reported together by wrapping a list of exception instances in an `ExceptionGroup` [S4].\n* **Disabling Exception Chaining:** Automatic exception chaining can be disabled using the `from None` idiom in a raise statement (e.g., `raise RuntimeError from None`) [S1].\n* **Handling Exceptions via `try...except`:** Exception handlers can catch exceptions that occur immediately in the `try` clause as well as those occurring inside functions called (even indirectly) within it [S3, S5]. \n* **Wildcards and Specificity:** While `Exception` can be used as a wildcard to catch almost everything, it is considered good practice to be as specific as possible with handled exception types and allow unexpected exceptions to propagate [S2]. A common pattern is to log or print the exception and then re-raise it [S2, S5].\n* **Else Clause:** The `try...except` statement supports an optional `else` clause that executes only if the `try` clause does not raise an exception, which helps avoid accidentally catching unintended exceptions [S5].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_11",
+                    "similarity_score": 0.7047145366668701
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_6",
+                    "similarity_score": 0.6645492911338806
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_8",
+                    "similarity_score": 0.6348928809165955
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_16",
+                    "similarity_score": 0.6316535472869873
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_7",
+                    "similarity_score": 0.6197999715805054
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 3,
+        "question": "How are Python classes used?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Python classes are used to bundle data and functionality together [S1]. Creating a new class creates a new type of object, allowing new instances of that type to be made [S1]. \n\nKey ways Python classes are used include:\n* **Maintaining State and Modifying It:** Each class instance can have attributes attached to it to maintain its state, and methods defined by the class to modify its state [S1].\n* **Object-Oriented Programming:** Supporting standard features such as multiple base classes, method overriding, and calling base class methods [S1].\n* **Dynamic Creation:** Classes are created at runtime and can be modified further after creation [S1].\n* **Attribute References and Instantiation:** Class objects support attribute references (using `obj.name`) and instantiation using function notation (e.g., `x = MyClass()`) to create new instances [S2, S4]. \n* **Custom Initialization:** Classes can define a special `__init__()` method, which is automatically invoked during class instantiation to create objects customized to a specific initial state [S4].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Classes",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/classes.html",
+                    "chunk_id": "python_classes_chunk_0",
+                    "similarity_score": 0.7219103574752808
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Classes",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/classes.html",
+                    "chunk_id": "python_classes_chunk_11",
+                    "similarity_score": 0.6850104331970215
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Classes",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/classes.html",
+                    "chunk_id": "python_classes_chunk_1",
+                    "similarity_score": 0.6211063861846924
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Classes",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/classes.html",
+                    "chunk_id": "python_classes_chunk_12",
+                    "similarity_score": 0.5992087721824646
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Tutorial",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/index.html",
+                    "chunk_id": "python_tutorial_chunk_0",
+                    "similarity_score": 0.5755650997161865
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 4,
+        "question": "How does FastAPI handle query parameters?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "FastAPI handles query parameters in the following ways:\n\n* **Interpretation:** Function parameters that are not part of the path parameters are automatically interpreted as query parameters [S3]. \n* **Types and Validation:** When declared with Python types, query parameters are converted to that type, validated against it, and undergo processes such as data parsing, data validation, automatic documentation, and editor support [S1, S3].\n* **Defaults and Optionality:** Query parameters are not a fixed part of a path, so they can be optional, have default values (such as `skip=0` and `limit=10`), or be set to `None` [S1, S5].\n* **Required Parameters:** To make a query parameter required, you simply do not declare any default value for it [S5]. \n* **Booleans:** Boolean values like `true`, `1`, `yes`, and `on` convert to `True`, while values like `false`, `0`, `no`, and `off` convert to `False` (case variations are included) [S2]. Omitting a boolean parameter uses its default value, while empty or unrecognized values produce a 422 validation error [S2].\n* **Multiple Parameters:** You can declare multiple path and query parameters simultaneously in any order, and FastAPI detects them by name [S2].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "FastAPI Query Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+                    "chunk_id": "fastapi_query_parameters_chunk_1",
+                    "similarity_score": 0.7033859491348267
+                },
+                {
+                    "source_id": "S2",
+                    "title": "FastAPI Query Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+                    "chunk_id": "fastapi_query_parameters_chunk_3",
+                    "similarity_score": 0.6474198698997498
+                },
+                {
+                    "source_id": "S3",
+                    "title": "FastAPI Query Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+                    "chunk_id": "fastapi_query_parameters_chunk_0",
+                    "similarity_score": 0.6346496343612671
+                },
+                {
+                    "source_id": "S4",
+                    "title": "FastAPI Query Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+                    "chunk_id": "fastapi_query_parameters_chunk_5",
+                    "similarity_score": 0.6149014830589294
+                },
+                {
+                    "source_id": "S5",
+                    "title": "FastAPI Query Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+                    "chunk_id": "fastapi_query_parameters_chunk_4",
+                    "similarity_score": 0.6063088774681091
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 5,
+        "question": "How do path parameters work in FastAPI?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "In FastAPI, path parameters are declared using short, intuitive, and standard Python type declarations with syntax like `/files/{file_path:path}` [S2] or `/users/{user_id}` [S3]. \n\nKey aspects of how path parameters work include:\n* **Order matters:** Path operations are evaluated in order, meaning fixed paths (like `/users/me`) must be declared before parameterized paths (like `/users/{user_id}`) so they are not incorrectly matched [S3].\n* **Path converters:** You can use options like `:path` to declare a path parameter that matches any path (including those with slashes) [S2].\n* **Benefits:** Using path parameters provides editor support (such as error checks and autocompletion), data parsing, and data validation [S2].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "FastAPI Query Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+                    "chunk_id": "fastapi_query_parameters_chunk_1",
+                    "similarity_score": 0.6734123229980469
+                },
+                {
+                    "source_id": "S2",
+                    "title": "FastAPI Path Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+                    "chunk_id": "fastapi_path_parameters_chunk_9",
+                    "similarity_score": 0.6704226136207581
+                },
+                {
+                    "source_id": "S3",
+                    "title": "FastAPI Path Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+                    "chunk_id": "fastapi_path_parameters_chunk_3",
+                    "similarity_score": 0.636970043182373
+                },
+                {
+                    "source_id": "S4",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_8",
+                    "similarity_score": 0.636722207069397
+                },
+                {
+                    "source_id": "S5",
+                    "title": "FastAPI Query Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+                    "chunk_id": "fastapi_query_parameters_chunk_3",
+                    "similarity_score": 0.6360158324241638
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 6,
+        "question": "What is the purpose of request bodies in FastAPI?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "The purpose of a request body is to send data from a client (such as a browser) to your API [S1].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "FastAPI Request Body",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/body/",
+                    "chunk_id": "fastapi_request_body_chunk_0",
+                    "similarity_score": 0.7184140086174011
+                },
+                {
+                    "source_id": "S2",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_8",
+                    "similarity_score": 0.5621839761734009
+                },
+                {
+                    "source_id": "S3",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_9",
+                    "similarity_score": 0.5550117492675781
+                },
+                {
+                    "source_id": "S4",
+                    "title": "FastAPI Introduction",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/",
+                    "chunk_id": "fastapi_introduction_chunk_6",
+                    "similarity_score": 0.5294379591941833
+                },
+                {
+                    "source_id": "S5",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_4",
+                    "similarity_score": 0.5062403678894043
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 7,
+        "question": "What is supervised learning?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Based on the provided documents, the specific definition or explanation of what supervised learning is (other than its inclusion as a topic heading covering linear models, discriminant analysis, support vector machines, etc.) is unavailable [S1].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "ML Supervised Learning",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/supervised_learning.html",
+                    "chunk_id": "ml_supervised_learning_chunk_0",
+                    "similarity_score": 0.38780343532562256
+                },
+                {
+                    "source_id": "S2",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_48",
+                    "similarity_score": 0.3779888153076172
+                },
+                {
+                    "source_id": "S3",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_33",
+                    "similarity_score": 0.35148969292640686
+                },
+                {
+                    "source_id": "S4",
+                    "title": "ML Supervised Learning",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/supervised_learning.html",
+                    "chunk_id": "ml_supervised_learning_chunk_1",
+                    "similarity_score": 0.35092538595199585
+                },
+                {
+                    "source_id": "S5",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_39",
+                    "similarity_score": 0.32799285650253296
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 8,
+        "question": "What is the purpose of preprocessing in machine learning?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "The purpose of preprocessing in machine learning includes:\n\n* Changing raw feature vectors into a representation that is more suitable for downstream estimators [S2]. \n* Standardizing data sets so that individual features resemble standard normally distributed data (Gaussian with zero mean and unit variance), which many learning algorithms such as linear models benefit from [S2].\n* Partitioning continuous features into discrete values (via discretization) to transform continuous attributes into nominal attributes, introduce nonlinearity to linear models, and make a model more expressive while maintaining interpretability [S1].\n* Applying separate preprocessing or feature extraction steps to datasets containing different types of features (such as text, floats, and dates) using tools like the ColumnTransformer [S3].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_37",
+                    "similarity_score": 0.47509264945983887
+                },
+                {
+                    "source_id": "S2",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_0",
+                    "similarity_score": 0.43053004145622253
+                },
+                {
+                    "source_id": "S3",
+                    "title": "ML Pipelines",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/compose.html",
+                    "chunk_id": "ml_pipelines_chunk_14",
+                    "similarity_score": 0.3929780125617981
+                },
+                {
+                    "source_id": "S4",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_2",
+                    "similarity_score": 0.3899238705635071
+                },
+                {
+                    "source_id": "S5",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_0",
+                    "similarity_score": 0.3761650323867798
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 9,
+        "question": "What are Git branches and why are they used?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "A branch in Git is a lightweight movable pointer to one of the commits [S1]. \n\nBranching is used to diverge from the main line of development and continue working without messing with that main line [S3]. Git's lightweight branching model allows for nearly instantaneous branching operations and fast switching between branches, which encourages workflows that branch and merge often [S2, S3].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_5",
+                    "similarity_score": 0.657854437828064
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_3",
+                    "similarity_score": 0.6510659456253052
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_2",
+                    "similarity_score": 0.6339215040206909
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_0",
+                    "similarity_score": 0.6180680990219116
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Git Basics",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+                    "chunk_id": "git_basics_chunk_0",
+                    "similarity_score": 0.6180680990219116
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 10,
+        "question": "How does pytest use assertions in testing?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Pytest uses standard Python `assert` statements to verify expectations, values, and test outcomes [S3]. To provide detailed information on assertion failures, pytest uses advanced assertion introspection, which is achieved by rewriting assert statements before they are run [S1, S2, S4].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_16",
+                    "similarity_score": 0.7074898481369019
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_17",
+                    "similarity_score": 0.6947352290153503
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_1",
+                    "similarity_score": 0.685747504234314
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Pytest Introduction",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+                    "chunk_id": "pytest_introduction_chunk_4",
+                    "similarity_score": 0.6729121208190918
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_12",
+                    "similarity_score": 0.6566900610923767
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 11,
+        "question": "How does Python use if, elif and else statements?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "In Python, the `if` statement is used to check conditions, and it can be followed by zero or more `elif` (short for \"else if\") parts and an optional `else` part [S1]. An `if … elif … elif …` sequence serves as a substitute for switch or case statements found in other languages [S1]. For example:\n* An `if` statement checks an initial condition (such as `x < 0`) [S1].\n* `elif` parts allow you to check additional conditions (such as `x == 0` or `x == 1`) to avoid excessive indentation [S1].\n* The `else` part catches any remaining cases [S1].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Control Flow",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+                    "chunk_id": "python_control_flow_chunk_0",
+                    "similarity_score": 0.6560797095298767
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Introduction",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/introduction.html",
+                    "chunk_id": "python_introduction_chunk_15",
+                    "similarity_score": 0.6552705764770508
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_23",
+                    "similarity_score": 0.5936834216117859
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Control Flow",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+                    "chunk_id": "python_control_flow_chunk_7",
+                    "similarity_score": 0.5229714512825012
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Tutorial",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/index.html",
+                    "chunk_id": "python_tutorial_chunk_2",
+                    "similarity_score": 0.4948500990867615
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 12,
+        "question": "What is the difference between for loops and while loops in Python?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Based on the provided documents, the differences described regarding `for` and `while` loops relate to their `else` clauses and execution conditions:\n\n* **`for` loop else clause:** In a `for` loop, the `else` clause executes after the loop finishes its final iteration (if no `break` occurred) [S2]. \n* **`while` loop else clause:** In a `while` loop, the `else` clause is executed after the loop's condition becomes false (if no `break` occurred) [S2].\n* **Iteration behavior:** A `for` statement iterates over the items of any sequence in the order they appear [S3], whereas a `while` loop executes as long as its condition remains true [S1].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Introduction",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/introduction.html",
+                    "chunk_id": "python_introduction_chunk_15",
+                    "similarity_score": 0.6265840530395508
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Control Flow",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+                    "chunk_id": "python_control_flow_chunk_5",
+                    "similarity_score": 0.5228927135467529
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Control Flow",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+                    "chunk_id": "python_control_flow_chunk_1",
+                    "similarity_score": 0.5075774192810059
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Control Flow",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/controlflow.html",
+                    "chunk_id": "python_control_flow_chunk_3",
+                    "similarity_score": 0.48992836475372314
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Classes",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/classes.html",
+                    "chunk_id": "python_classes_chunk_30",
+                    "similarity_score": 0.48761236667633057
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 13,
+        "question": "How can Python modules be imported?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Python modules and packages can be imported in the following ways:\n\n* Using `from package import *` (which imports submodules listed in a package's `__all__` variable if defined, or imports submodules explicitly loaded/defined in `__init__.py`) [S1, S3].\n* Using `from package import specific_submodule`, which is the recommended notation unless using submodules with the same name from different packages [S3].\n* Using absolute imports to refer to submodules of sibling packages (e.g., `from sound.effects import echo`) [S4].\n* Using relative imports with leading dots to indicate current and parent packages (e.g., `from . import echo`, `from .. import formats`, or `from ..filters import equalizer`) [S4].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Modules",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/modules.html",
+                    "chunk_id": "python_modules_chunk_19",
+                    "similarity_score": 0.5996832847595215
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Modules",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/modules.html",
+                    "chunk_id": "python_modules_chunk_15",
+                    "similarity_score": 0.5943520069122314
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Modules",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/modules.html",
+                    "chunk_id": "python_modules_chunk_21",
+                    "similarity_score": 0.5912020206451416
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Modules",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/modules.html",
+                    "chunk_id": "python_modules_chunk_22",
+                    "similarity_score": 0.5572551488876343
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Tutorial",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/index.html",
+                    "chunk_id": "python_tutorial_chunk_0",
+                    "similarity_score": 0.5443408489227295
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 14,
+        "question": "How does Python read and write files?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Based on the provided documents, Python reads and writes files using the following methods:\n\n* **Opening files:** The `open(filename, mode)` function returns a file object [S4]. The mode argument determines how the file is used, such as `'r'` for reading, `'w'` for writing (which erases an existing file with the same name), `'a'` for appending, and `'r+'` for both reading and writing [S4]. Adding a `'b'` opens the file in binary mode [S4].\n* **Reading files:** \n  * `f.read(size)` reads a quantity of data and returns it as a string (in text mode) or bytes (in binary mode) [S3].\n  * `f.readline()` reads lines from a file [S1].\n  * You can loop over the file object to read lines memory-efficiently [S1], or use `list(f)` or `f.readlines()` to read all lines into a list [S1].\n* **Writing files:** \n  * `f.write(string)` writes the contents of a string to the file and returns the number of characters written [S1]. Non-string objects must be converted to a string (in text mode) or bytes (in binary mode) before writing [S1].\n  * `json.dump()` can be used to serialize an object directly to a text file [S2].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Input Output",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+                    "chunk_id": "python_input_output_chunk_14",
+                    "similarity_score": 0.6363901495933533
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Input Output",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+                    "chunk_id": "python_input_output_chunk_17",
+                    "similarity_score": 0.6305398344993591
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Input Output",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+                    "chunk_id": "python_input_output_chunk_12",
+                    "similarity_score": 0.5702043771743774
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Input Output",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+                    "chunk_id": "python_input_output_chunk_10",
+                    "similarity_score": 0.5636714696884155
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Input Output",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+                    "chunk_id": "python_input_output_chunk_16",
+                    "similarity_score": 0.541560709476471
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 15,
+        "question": "What is exception handling in Python?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Based on the provided documents, exception handling involves using try statements and exception handlers to catch and manage errors [S1, S3]. \n\nKey aspects of exception handling include:\n* **Base Classes:** `BaseException` is the common base class for all exceptions, while `Exception` is the base class for non-fatal exceptions [S1]. `Exception` can act as a wildcard to catch almost everything, though it is considered good practice to be as specific as possible [S1].\n* **Scope:** Exception handlers manage not only exceptions that occur immediately in the try clause, but also those occurring inside functions called (even indirectly) within the try clause [S3].\n* **Common Patterns:** A common pattern is to print or log an exception and then re-raise it so a caller can also handle it [S1].\n* **Exception Chaining:** If an unhandled exception occurs inside an `except` section, the original exception being handled is attached to it and included in the error message [S5]. Automatic exception chaining can also be disabled using the `from None` idiom [S2].\n* **Multiple Exceptions:** The built-in `ExceptionGroup` can wrap a list of exception instances so that multiple unrelated exceptions can be raised and caught together [S4].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_6",
+                    "similarity_score": 0.7201907634735107
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_11",
+                    "similarity_score": 0.7053784132003784
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_8",
+                    "similarity_score": 0.6554083824157715
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_16",
+                    "similarity_score": 0.6521497368812561
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Errors",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/errors.html",
+                    "chunk_id": "python_errors_chunk_9",
+                    "similarity_score": 0.6518345475196838
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 16,
+        "question": "What is the purpose of the FastAPI application instance?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Based on the provided documents, there is no mention of the specific purpose of the FastAPI application instance. Therefore, the answer is unavailable.",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "FastAPI Introduction",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/",
+                    "chunk_id": "fastapi_introduction_chunk_2",
+                    "similarity_score": 0.5810943841934204
+                },
+                {
+                    "source_id": "S2",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_6",
+                    "similarity_score": 0.5760385990142822
+                },
+                {
+                    "source_id": "S3",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_5",
+                    "similarity_score": 0.5605685710906982
+                },
+                {
+                    "source_id": "S4",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_9",
+                    "similarity_score": 0.555816650390625
+                },
+                {
+                    "source_id": "S5",
+                    "title": "FastAPI Path Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+                    "chunk_id": "fastapi_path_parameters_chunk_10",
+                    "similarity_score": 0.5541424751281738
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 17,
+        "question": "How are Python type annotations used in FastAPI?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "In FastAPI, standard Python type declarations are used to provide editor support (such as error checks and autocompletion), data parsing, data validation, and automatic API documentation [S1, S3]. With a single type declaration, FastAPI can validate data, convert input data from the network to Python types, and convert Python types to network data (such as JSON) [S3].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "FastAPI Path Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+                    "chunk_id": "fastapi_path_parameters_chunk_10",
+                    "similarity_score": 0.6430577635765076
+                },
+                {
+                    "source_id": "S2",
+                    "title": "FastAPI Request Body",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/body/",
+                    "chunk_id": "fastapi_request_body_chunk_4",
+                    "similarity_score": 0.622340738773346
+                },
+                {
+                    "source_id": "S3",
+                    "title": "FastAPI Introduction",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/",
+                    "chunk_id": "fastapi_introduction_chunk_8",
+                    "similarity_score": 0.6096765995025635
+                },
+                {
+                    "source_id": "S4",
+                    "title": "FastAPI Path Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+                    "chunk_id": "fastapi_path_parameters_chunk_2",
+                    "similarity_score": 0.5314503908157349
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Classes",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/classes.html",
+                    "chunk_id": "python_classes_chunk_0",
+                    "similarity_score": 0.5185348391532898
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 18,
+        "question": "How does FastAPI validate request body data?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "To declare and handle a request body in FastAPI, you use Pydantic models [S1]. All the data validation for this is performed under the hood by Pydantic [S2].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "FastAPI Request Body",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/body/",
+                    "chunk_id": "fastapi_request_body_chunk_0",
+                    "similarity_score": 0.669119119644165
+                },
+                {
+                    "source_id": "S2",
+                    "title": "FastAPI Path Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+                    "chunk_id": "fastapi_path_parameters_chunk_2",
+                    "similarity_score": 0.6083864569664001
+                },
+                {
+                    "source_id": "S3",
+                    "title": "FastAPI Path Parameters",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+                    "chunk_id": "fastapi_path_parameters_chunk_1",
+                    "similarity_score": 0.5604438781738281
+                },
+                {
+                    "source_id": "S4",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_4",
+                    "similarity_score": 0.5402686595916748
+                },
+                {
+                    "source_id": "S5",
+                    "title": "FastAPI First Steps",
+                    "category": "fastapi",
+                    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+                    "chunk_id": "fastapi_first_steps_chunk_9",
+                    "similarity_score": 0.5336480140686035
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 19,
+        "question": "What is unsupervised learning?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Based on the provided documents, there is no definition or explanation of what unsupervised learning is; the text only lists topics and sub-sections related to unsupervised learning (such as Gaussian mixture models, manifold learning, clustering, and biclustering) [S1, S2]. Therefore, the answer is unavailable.",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "ML Unsupervised Learning",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/unsupervised_learning.html",
+                    "chunk_id": "ml_unsupervised_learning_chunk_0",
+                    "similarity_score": 0.36115163564682007
+                },
+                {
+                    "source_id": "S2",
+                    "title": "ML Unsupervised Learning",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/unsupervised_learning.html",
+                    "chunk_id": "ml_unsupervised_learning_chunk_1",
+                    "similarity_score": 0.32703542709350586
+                },
+                {
+                    "source_id": "S3",
+                    "title": "ML Supervised Learning",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/supervised_learning.html",
+                    "chunk_id": "ml_supervised_learning_chunk_3",
+                    "similarity_score": 0.28670087456703186
+                },
+                {
+                    "source_id": "S4",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_1",
+                    "similarity_score": 0.27988892793655396
+                },
+                {
+                    "source_id": "S5",
+                    "title": "ML Supervised Learning",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/supervised_learning.html",
+                    "chunk_id": "ml_supervised_learning_chunk_1",
+                    "similarity_score": 0.27446886897087097
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 20,
+        "question": "What is the purpose of model selection in machine learning?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "The purpose of model selection in machine learning includes:\n* Choosing the most suitable machine learning model for a given problem to ensure it generalizes well to unseen data rather than just memorizing the training data [S1].\n* Comparing different algorithms [S1, S3].\n* Identifying overfitting and underfitting [S1, S4].\n* Choosing suitable model complexity [S1, S4].\n* Improving performance on unseen data [S1].\n* Estimating generalization performance and selecting model configurations [S3].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_0",
+                    "similarity_score": 0.6870428323745728
+                },
+                {
+                    "source_id": "S2",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_2",
+                    "similarity_score": 0.4641069769859314
+                },
+                {
+                    "source_id": "S3",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_1",
+                    "similarity_score": 0.4259573221206665
+                },
+                {
+                    "source_id": "S4",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_5",
+                    "similarity_score": 0.3827992081642151
+                },
+                {
+                    "source_id": "S5",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_37",
+                    "similarity_score": 0.37993764877319336
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 21,
+        "question": "Why is feature scaling used in machine learning?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Feature scaling (such as standardization) is used because many learning algorithms, like linear models, benefit from having the data set standardized so that the individual features look more like normally distributed data (Gaussian with zero mean and unit variance) [S1]. \n\nAdditionally, objective functions in learning algorithms (such as the RBF kernel of Support Vector Machines or the l1 and l2 regularizers of linear models) may assume that all features are centered around zero or have variance in the same order [S2]. If a feature has a variance that is orders of magnitude larger than others, it can dominate the objective function and prevent the estimator from learning correctly from other features [S2].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_0",
+                    "similarity_score": 0.5162602663040161
+                },
+                {
+                    "source_id": "S2",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_1",
+                    "similarity_score": 0.4848247766494751
+                },
+                {
+                    "source_id": "S3",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_37",
+                    "similarity_score": 0.4076281189918518
+                },
+                {
+                    "source_id": "S4",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_5",
+                    "similarity_score": 0.37743449211120605
+                },
+                {
+                    "source_id": "S5",
+                    "title": "ML Pipelines",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/compose.html",
+                    "chunk_id": "ml_pipelines_chunk_12",
+                    "similarity_score": 0.37221184372901917
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 22,
+        "question": "What are evaluation metrics used for in machine learning?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Evaluation metrics are used for assessing prediction error and quantifying the quality of predictions made by models [S1, S3].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_6",
+                    "similarity_score": 0.6400588750839233
+                },
+                {
+                    "source_id": "S2",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_7",
+                    "similarity_score": 0.6320446729660034
+                },
+                {
+                    "source_id": "S3",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_0",
+                    "similarity_score": 0.6199133992195129
+                },
+                {
+                    "source_id": "S4",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_8",
+                    "similarity_score": 0.6077033281326294
+                },
+                {
+                    "source_id": "S5",
+                    "title": "ML Metrics",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+                    "chunk_id": "ml_metrics_chunk_18",
+                    "similarity_score": 0.5931111574172974
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 23,
+        "question": "What is the purpose of a machine learning pipeline?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "The purpose of a machine learning pipeline is to build a composite estimator by combining transformers with other transformers, predictors, or clustering estimators [S1]. It allows all steps except the last to transform data in turn and pass it to the next step, while exposing all the methods provided by the last estimator in the pipeline [S1, S4].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "ML Pipelines",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/compose.html",
+                    "chunk_id": "ml_pipelines_chunk_0",
+                    "similarity_score": 0.46549373865127563
+                },
+                {
+                    "source_id": "S2",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_0",
+                    "similarity_score": 0.39017540216445923
+                },
+                {
+                    "source_id": "S3",
+                    "title": "ML Preprocessing",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+                    "chunk_id": "ml_preprocessing_chunk_37",
+                    "similarity_score": 0.38888442516326904
+                },
+                {
+                    "source_id": "S4",
+                    "title": "ML Pipelines",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/modules/compose.html",
+                    "chunk_id": "ml_pipelines_chunk_2",
+                    "similarity_score": 0.38307857513427734
+                },
+                {
+                    "source_id": "S5",
+                    "title": "ML Model Selection",
+                    "category": "machine_learning",
+                    "url": "https://scikit-learn.org/stable/model_selection.html",
+                    "chunk_id": "ml_model_selection_chunk_5",
+                    "similarity_score": 0.37828528881073
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 24,
+        "question": "What is version control and why is Git useful?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Version control is a system that records changes to a file or set of files over time, allowing you to recall specific versions later [S4]. \n\nGit is particularly useful because of its unique and lightweight branching model, which makes branching operations nearly instantaneous and switching between branches very fast [S1, S2]. Unlike many other version control systems, Git encourages workflows that branch and merge often (even multiple times a day) [S1], and stores data as a series of snapshots rather than differences [S1]. Additionally, Git's distributed nature offers flexibility in how developers collaborate, allowing every developer to act as both a node and a hub [S3].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_3",
+                    "similarity_score": 0.6588305234909058
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_2",
+                    "similarity_score": 0.6090505123138428
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_3",
+                    "similarity_score": 0.5803484916687012
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Git Introduction",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+                    "chunk_id": "git_introduction_chunk_2",
+                    "similarity_score": 0.5778055191040039
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_5",
+                    "similarity_score": 0.5723815560340881
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 25,
+        "question": "How do you initialize a Git repository?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "To initialize a Git repository in an existing project directory that is not currently under version control, you first navigate to that project's directory using the appropriate command for your system (e.g., `cd` followed by the directory path) and then type:\n```\n$ git init\n```\nThis creates a new subdirectory named `.git` containing the necessary repository files [S2].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Git Basics",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+                    "chunk_id": "git_basics_chunk_4",
+                    "similarity_score": 0.6319567561149597
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Git Basics",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+                    "chunk_id": "git_basics_chunk_3",
+                    "similarity_score": 0.6130954623222351
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Git Basics",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+                    "chunk_id": "git_basics_chunk_6",
+                    "similarity_score": 0.5534040927886963
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Git Basics",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+                    "chunk_id": "git_basics_chunk_2",
+                    "similarity_score": 0.5391318798065186
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Git Introduction",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+                    "chunk_id": "git_introduction_chunk_2",
+                    "similarity_score": 0.5309520363807678
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 26,
+        "question": "How can Git branches support parallel development?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Git branches allow you to diverge from the main line of development to continue work without disrupting that main line [S2]. Because Git's branching model is incredibly lightweight, branching operations are nearly instantaneous and switching between branches is fast [S2]. This allows hundreds of developers to successfully and simultaneously work on a single project through dozens of branches [S1].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_5",
+                    "similarity_score": 0.5738569498062134
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Git Branching",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+                    "chunk_id": "git_branching_chunk_2",
+                    "similarity_score": 0.5642305612564087
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_8",
+                    "similarity_score": 0.5263172388076782
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_0",
+                    "similarity_score": 0.5163987874984741
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Git Introduction",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+                    "chunk_id": "git_introduction_chunk_0",
+                    "similarity_score": 0.5163987874984741
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 27,
+        "question": "What are distributed workflows in Git?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "In distributed workflows, every developer is potentially both a node and a hub [S1]. This means that every developer can both contribute code to other repositories and maintain a public repository on which others can base their work and contribute [S1]. Unlike centralized systems where every developer is a node working with a central hub, Git's distributed nature allows for flexibility in how developers collaborate, offering a vast range of workflow possibilities [S1].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_3",
+                    "similarity_score": 0.7248845100402832
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_9",
+                    "similarity_score": 0.6824019551277161
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_4",
+                    "similarity_score": 0.6787484884262085
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_8",
+                    "similarity_score": 0.646550178527832
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Git Workflow",
+                    "category": "software_engineering",
+                    "url": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows",
+                    "chunk_id": "git_workflow_chunk_5",
+                    "similarity_score": 0.6442722082138062
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 28,
+        "question": "How does pytest discover and run tests?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Pytest discovers and runs tests according to the following rules:\n\n* Pytest runs all files in the current directory and its subdirectories that match the naming form `test_*.py` or `*_test.py`, following standard test discovery rules [S3].\n* When grouping multiple tests into a class, pytest discovers all tests following its conventions by finding `test_`-prefixed functions, provided that the class itself is also prefixed with `Test` (otherwise the class is skipped) [S5].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_1",
+                    "similarity_score": 0.6809802651405334
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Pytest Introduction",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+                    "chunk_id": "pytest_introduction_chunk_1",
+                    "similarity_score": 0.6752477884292603
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Pytest Introduction",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+                    "chunk_id": "pytest_introduction_chunk_4",
+                    "similarity_score": 0.643389105796814
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Pytest Introduction",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+                    "chunk_id": "pytest_introduction_chunk_10",
+                    "similarity_score": 0.5962126851081848
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Pytest Introduction",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+                    "chunk_id": "pytest_introduction_chunk_5",
+                    "similarity_score": 0.5897992253303528
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 29,
+        "question": "What happens when an assertion fails in pytest?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "When an assertion fails in pytest, you will see a failure report that includes introspection details. Rewritten assert statements put intermediate values and introspection information into the assertion failure message [S2, S3, S4].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_17",
+                    "similarity_score": 0.7126563787460327
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_16",
+                    "similarity_score": 0.6667481064796448
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Pytest Introduction",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+                    "chunk_id": "pytest_introduction_chunk_4",
+                    "similarity_score": 0.6448702216148376
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_1",
+                    "similarity_score": 0.6372390985488892
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Pytest Assertions",
+                    "category": "software_engineering",
+                    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+                    "chunk_id": "pytest_assertions_chunk_5",
+                    "similarity_score": 0.6360514163970947
+                }
+            ]
+        },
+        "error": ""
+    },
+    {
+        "id": 30,
+        "question": "How does Python support list comprehensions?",
+        "hit": true,
+        "faithful": true,
+        "answer": {
+            "answer": "Python supports list comprehensions as a way to build new lists, and they can also incorporate unpacking to represent the concatenation of an arbitrary number of iterables [S2]. Additionally, list comprehension expressions can include arbitrary expressions, such as another list comprehension, allowing for operations like transposing a matrix [S3].",
+            "sources": [
+                {
+                    "source_id": "S1",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_16",
+                    "similarity_score": 0.6037113666534424
+                },
+                {
+                    "source_id": "S2",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_10",
+                    "similarity_score": 0.5984469652175903
+                },
+                {
+                    "source_id": "S3",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_8",
+                    "similarity_score": 0.5756183862686157
+                },
+                {
+                    "source_id": "S4",
+                    "title": "Python Introduction",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/introduction.html",
+                    "chunk_id": "python_introduction_chunk_11",
+                    "similarity_score": 0.5730003118515015
+                },
+                {
+                    "source_id": "S5",
+                    "title": "Python Data Structures",
+                    "category": "python",
+                    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+                    "chunk_id": "python_data_structures_chunk_14",
+                    "similarity_score": 0.5490058064460754
+                }
+            ]
+        },
+        "error": ""
+    }
+]

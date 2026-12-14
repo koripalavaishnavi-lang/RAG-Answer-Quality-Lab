@@ -1,0 +1,105 @@
+
+TITLE: ML Model Selection
+SOURCE: https://scikit-learn.org/stable/model_selection.html
+
+MODEL SELECTION IN MACHINE LEARNING
+
+Model selection is the process of choosing the most suitable machine learning model for a given problem. Different algorithms can perform differently depending on the dataset, the type of problem, and the evaluation metric.
+
+The goal is to select a model that performs well on unseen data, rather than simply memorizing the training data. A good model should generalize to new examples.
+
+WHY MODEL SELECTION IS IMPORTANT
+
+Model selection helps compare different algorithms, identify overfitting and underfitting, choose suitable model complexity, and improve performance on unseen data.
+
+A model that performs very well on training data may perform poorly on new data. Therefore, model selection should use validation data or cross-validation instead of relying only on training accuracy.
+
+TRAINING, VALIDATION, AND TEST DATA
+
+A dataset can be divided into three parts:
+
+1. Training data is used to fit the model and learn patterns.
+2. Validation data is used to compare models and tune hyperparameters.
+3. Test data is used for final evaluation after model selection is complete.
+
+The test set should not be repeatedly used during model tuning because this can lead to overly optimistic performance estimates.
+
+CROSS-VALIDATION
+
+Cross-validation is a technique for evaluating a machine learning model using multiple splits of the available training data.
+
+In k-fold cross-validation, the dataset is divided into k approximately equal parts called folds. The model is trained k times. During each iteration, one fold is used for validation and the remaining k-1 folds are used for training.
+
+The evaluation scores from all folds are combined, commonly by calculating their average. This provides a more reliable estimate of model performance than relying on a single train-validation split.
+
+For example, in 5-fold cross-validation, the model is trained five times. Each fold is used once for validation.
+
+Cross-validation is useful when comparing algorithms, estimating generalization performance, and selecting model configurations.
+
+The data should be shuffled when appropriate, but shuffling must be avoided when the order of observations matters, such as in time-series forecasting. For classification problems, stratified cross-validation can help preserve class proportions in each fold.
+
+HYPERPARAMETER TUNING
+
+Hyperparameters are settings chosen before or during model training that control how an algorithm behaves. They are different from model parameters, which are learned from the training data.
+
+Examples include the number of neighbors in K-Nearest Neighbors, the maximum depth of a decision tree, and the regularization strength in logistic regression.
+
+Hyperparameter tuning searches for a combination of hyperparameter values that produces the best validation performance.
+
+GRID SEARCH
+
+Grid search is an exhaustive hyperparameter optimization method. It evaluates every combination of values specified in a parameter grid.
+
+For example, if a decision tree is tested with three maximum-depth values and two minimum-sample-split values, grid search evaluates all six combinations.
+
+Grid search is straightforward and systematic, but it can become computationally expensive when many hyperparameters and values are considered.
+
+RANDOMIZED SEARCH
+
+Randomized search evaluates a fixed number of randomly selected hyperparameter combinations from specified parameter distributions or lists.
+
+Unlike grid search, it does not need to evaluate every possible combination. It can explore a larger search space with a limited computational budget.
+
+Randomized search is useful when the search space is large or when only a limited amount of time is available for tuning.
+
+SUCCESSIVE HALVING
+
+Successive halving is a resource-efficient hyperparameter search technique. It starts by evaluating many candidate configurations using a small amount of resources. Poor-performing candidates are eliminated, while better candidates receive more resources in later rounds.
+
+This process continues until only a small number of promising configurations remain.
+
+CHOOSING AN EVALUATION METRIC
+
+The best model depends on the evaluation metric and the problem being solved.
+
+Accuracy measures the proportion of correctly predicted observations. It is useful when classes are reasonably balanced and classification errors have similar costs.
+
+Precision measures the proportion of positive predictions that are actually positive. It is important when false positive predictions are costly.
+
+Recall measures the proportion of actual positive cases that are correctly identified. It is important when missing positive cases is costly.
+
+The F1-score is the harmonic mean of precision and recall. It is useful when both false positives and false negatives matter.
+
+Mean squared error and mean absolute error are commonly used for regression problems. They measure the difference between actual and predicted numerical values.
+
+The evaluation metric should be selected according to the task and the consequences of different prediction errors.
+
+OVERFITTING AND UNDERFITTING
+
+Overfitting occurs when a model learns the training data too closely, including noise, and performs poorly on unseen data.
+
+Underfitting occurs when a model is too simple to capture important patterns in the data and performs poorly on both training and validation data.
+
+Model selection and hyperparameter tuning help find a suitable balance between model complexity and generalization.
+
+VALIDATION CURVES AND LEARNING CURVES
+
+A validation curve shows how model performance changes as a particular hyperparameter is varied. It can help identify hyperparameter values that cause underfitting or overfitting.
+
+A learning curve shows model performance as the amount of training data increases. It helps determine whether collecting more data may improve performance.
+
+FINAL MODEL SELECTION
+
+A suitable machine learning model should be selected using a consistent evaluation procedure. Candidate algorithms and hyperparameters should be compared using appropriate validation techniques and metrics.
+
+After selecting the model and completing hyperparameter tuning, evaluate the final model on an independent test set to estimate its performance on unseen data.

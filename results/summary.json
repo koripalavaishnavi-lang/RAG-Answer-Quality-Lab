@@ -1,0 +1,9 @@
+{
+    "retrieval_hit_rate": 1.0,
+    "answer_faithfulness": 1.0,
+    "retrieval_evaluated": 30,
+    "faithfulness_evaluated": 30,
+    "total_questions": 30,
+    "fully_completed": 30,
+    "incomplete_questions": 0
+}
