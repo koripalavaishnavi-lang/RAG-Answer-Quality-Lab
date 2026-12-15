@@ -1,4 +1,22 @@
 ﻿import streamlit as st
+import os
+from pathlib import Path
+
+# Load Gemini API key from Streamlit Cloud secrets or local environment.
+try:
+    if not os.getenv("GEMINI_API_KEY"):
+        os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
+
+# Build FAISS vector store if it does not exist.
+if not (
+    Path("data/vector_store/index.faiss").exists()
+    and Path("data/vector_store/chunks.json").exists()
+):
+    from app.retriever import build_vector_store
+    build_vector_store()
+
 from app.generator import generate_answer
 
 # --------------------------------------------------
