@@ -2,6 +2,12 @@
 
 A Retrieval-Augmented Generation (RAG) system that retrieves relevant information from a custom knowledge base, generates context-grounded answers using Google Gemini, and evaluates answer quality through retrieval relevance and faithfulness metrics.
 
+## 🚀 Live Demo
+
+**[Try RAG Answer Quality Lab](https://rag-answer-quality-lab-gxhga3vrhm6f2mxyspfqyg.streamlit.app/)**
+
+**[GitHub Repository](https://github.com/koripalavaishnavi-lang/RAG-Answer-Quality-Lab)**
+
 ## Project Overview
 
 Large Language Models can sometimes generate answers that are unsupported by the available information. This project explores how Retrieval-Augmented Generation can improve answer grounding by retrieving relevant documents before generating a response.
@@ -20,7 +26,9 @@ It evaluates the RAG pipeline using 30 test questions and measures retrieval per
 - Retrieval hit-rate evaluation.
 - LLM-based answer faithfulness evaluation.
 - JSON and CSV evaluation reports.
-- Interactive question-answering interface.
+- Interactive Streamlit question-answering interface.
+- Retrieved source references and similarity scores.
+- Automatic FAISS vector-store initialization.
 
 ## System Architecture
 
@@ -31,6 +39,7 @@ It evaluates the RAG pipeline using 30 test questions and measures retrieval per
 5. **Document Retrieval:** Retrieves the top 5 relevant chunks for a user query.
 6. **Answer Generation:** Uses Google Gemini to generate answers based on retrieved context.
 7. **Evaluation:** Measures retrieval relevance and answer faithfulness using a test dataset.
+8. **Web Interface:** Provides an interactive interface through Streamlit.
 
 ## Technologies Used
 
@@ -46,7 +55,7 @@ It evaluates the RAG pipeline using 30 test questions and measures retrieval per
 | PyMuPDF | PDF document processing |
 | BeautifulSoup4 | Web document parsing |
 | Requests | Document collection |
-| Streamlit | Interactive interface |
+| Streamlit | Interactive web interface |
 | FastAPI | API development |
 | Uvicorn | ASGI server |
 
@@ -82,10 +91,10 @@ RAG-Answer-Quality-Lab/
 │   └── summary.json
 │
 ├── ask.py
+├── streamlit_app.py
 ├── build_vector_store.py
 ├── collect_documents.py
 ├── prepare_dataset.py
-├── test_retrieval.py
 ├── requirements.txt
 └── .gitignore
 ```
@@ -95,7 +104,7 @@ RAG-Answer-Quality-Lab/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/koripalavaishnavi-lang/RAG-Answer-Quality-Lab.git
 cd RAG-Answer-Quality-Lab
 ```
 
@@ -127,43 +136,40 @@ GEMINI_API_KEY=your_gemini_api_key
 
 Never commit API keys or the `.env` file to GitHub.
 
-## Running the Project
-
-### Step 1: Collect documents
-
-```bash
-python collect_documents.py
-```
-
-### Step 2: Prepare the dataset
-
-```bash
-python prepare_dataset.py
-```
-
-### Step 3: Build the vector store
+### 5. Build the vector store
 
 ```bash
 python build_vector_store.py
 ```
 
-### Step 4: Ask questions
+## Running the Project
+
+### Option 1: Command-line interface
 
 ```bash
 python ask.py
 ```
 
-### Step 5: Run retrieval evaluation
+### Option 2: Streamlit web interface
 
 ```bash
-python evaluation/retrieval_evaluate.py
+streamlit run streamlit_app.py
 ```
 
-### Step 6: Run complete RAG evaluation
+Open the local URL provided by Streamlit in your browser.
 
-```bash
-python evaluation/evaluate.py
-```
+## Deployment
+
+The application is deployed using Streamlit Community Cloud.
+
+- **Repository:** [GitHub](https://github.com/koripalavaishnavi-lang/RAG-Answer-Quality-Lab)
+- **Branch:** `main`
+- **Main file:** `streamlit_app.py`
+- **Platform:** Streamlit Community Cloud
+
+Configure `GEMINI_API_KEY` in the app's Streamlit Secrets settings.
+
+The application automatically builds the FAISS vector store if the required index files are missing.
 
 ## Evaluation Methodology
 
