@@ -1,5 +1,5 @@
-
-import os
+﻿import os
+import time
 from dotenv import load_dotenv
 from google import genai
 
@@ -17,9 +17,52 @@ client = genai.Client(api_key=API_KEY)
 MODEL_NAME = "gemini-3.5-flash-lite"
 
 
+def generate_with_retry(prompt, max_retries=3):
+
+    for attempt in range(max_retries + 1):
+
+        try:
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt
+            )
+
+            return response.text or "No answer was generated."
+
+        except Exception as error:
+
+            error_message = str(error).upper()
+
+            temporary_errors = [
+                "503",
+                "UNAVAILABLE",
+                "429",
+                "RESOURCE_EXHAUSTED",
+                "500",
+                "INTERNAL"
+            ]
+
+            is_temporary = any(
+                code in error_message
+                for code in temporary_errors
+            )
+
+            if not is_temporary or attempt == max_retries:
+                raise
+
+            delay = 2 ** (attempt + 1)
+
+            print(
+                f"Temporary Gemini error. "
+                f"Retrying in {delay} seconds "
+                f"({attempt + 1}/{max_retries})..."
+            )
+
+            time.sleep(delay)
+
+
 def generate_answer(question, top_k=5):
 
-    # Retrieve relevant chunks
     retrieved_chunks = retrieve_documents(question, top_k)
 
     if not retrieved_chunks:
@@ -37,10 +80,10 @@ def generate_answer(question, top_k=5):
 
         context_parts.append(
             f"""
-            SOURCE: {source_id}
-            DOCUMENT: {chunk['title']}
-            CONTENT: {chunk['text']}
-            """
+SOURCE: {source_id}
+DOCUMENT: {chunk['title']}
+CONTENT: {chunk['text']}
+"""
         )
 
         sources.append({
@@ -76,12 +119,7 @@ QUESTION:
 Give a clear and concise answer with citations.
 """
 
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt
-    )
-
-    answer = response.text or "No answer was generated."
+    answer = generate_with_retry(prompt)
 
     return {
         "answer": answer.strip(),
